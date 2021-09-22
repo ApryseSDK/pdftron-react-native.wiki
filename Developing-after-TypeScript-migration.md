@@ -15,7 +15,7 @@ Note:
 - TypeScript is a superset of JavaScript. If you know JavaScript, you already essentially know TypeScript and do not have to relearn a whole new set of syntax or behavior, just type syntax.
 - The files use the same names as before. For example, adding a prop to `DocumentView.js` will now be done in `DocumentView.tsx`. 
 - There is one new file (`AnnotOptions.ts`) which is used to store useful, reusable object types. 
-- While coding, you may notice red squiggly lines and warnings/errors while coding. These are purely TypeScript type checking errors, not syntax errors. Think of them like red squiggly lines in a document editor. It is good to correct them if you can for better type coverage. Otherwise, ignore them by commenting `// @ts-ignore`.
+- While coding, you may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Think of them like red squiggly lines in a document editor. It is good to correct them if you can for better type coverage. Otherwise, ignore them by commenting `// @ts-ignore`.
 - This migration only applies to JavaScript files; development in native files can be done just like before.
 
 The subsections below outline the updated steps for coding using TypeScript support. You can also find full, detailed examples in the updated [Add an API guides for Android](https://www.pdftron.com/documentation/android/get-started/react-native/add-an-api) and [iOS](https://www.pdftron.com/documentation/ios/get-started/react-native/add-an-api/).
@@ -37,11 +37,11 @@ The subsections below outline the updated steps for coding using TypeScript supp
 `AnnotOptions` is used to store reusable object types. These types can be useful in `DocumentView` methods and event listeners.
 1. Open the `src/AnnotOptions/AnnotOptions.ts` file.
 2. Add a new type or interface to represent the object.
-    - Whether you use type or interface depends on your intended use. A key difference is that interfaces are extendable while types are not; otherwise they are similar (see [Differences between type aliases and interfaces](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)).
+    - Whether you use type or interface depends on your intended use. A key difference is that interfaces are extendable while types are not; otherwise they are similar (see [Differences between type aliases and interfaces](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)). One rule of thumb is to use interfaces unless you need a type alias-specific feature.
 3. Import your new type/interface in other files using `import * as AnnotOptions from "../AnnotOptions/AnnotOptions";`
 4. Use your new type/interface like this: `AnnotOptions.myNewType`.
 
-### Adding a DocumentView prop
+### Adding a DocumentView prop (excluding event listeners)
 1. Open the `src/DocumentView/DocumentView.tsx` file.
 2. Add your prop to the `propTypes` object.
     - If the prop type is “a Config.* constant”, use the `oneOf<>()` helper method.
@@ -72,9 +72,9 @@ The subsections below outline the updated steps for coding using TypeScript supp
 
 ## Testing
 1. In the outer repo's `example` folder, run `npm start`, `npm run android`, or `npm run ios`. 
-- These commands have the same effects that they did prior to TypeScript migration (for example, `npm start` will start Metro as usual), but they will also run a `prestart` script that generates JavaScript files from the TypeScript ones. 
-- Alternatively, you can go to the inner repo and run `tsc`, `npx tsc` or `npm start` to generate the JavaScript files (this will not start Metro nor run the app).
-2. Proceed with testing in App.js.
+- These commands have the same effects that they did prior to TypeScript migration (for example, `npm start` will start Metro as usual), but they will also run a "pre" script that generates JavaScript files from the TypeScript ones. 
+- Alternatively, you can go to the inner repo and run `tsc` (or `npx tsc` if you have not installed `tsc` globally) to generate the JavaScript files (this will not start Metro nor run the app).
+2. Proceed with testing in `App.js`.
 - If you would like to observe the effects of TypeScript support from the user's perspective, see [Usage Example](#usage-example).
 
 ## Making a Pull Request
@@ -83,14 +83,14 @@ The subsections below outline the updated steps for coding using TypeScript supp
 3. Commit and push the changes with descriptive messages.
 4. Create a pull request to `dev`. 
 
-Explanation: Using `dev` branch accommodates our new build process, which allows generated JS files to be gitignore'd in PRs so they aren't included in diffs. Once a PR is approved, changes made to `dev` will automatically be applied to `master`. At this time, the JS files are regenerated for users.
+Explanation: Using `dev` branch accommodates our new build process, which allows generated JS files to be gitignore'd in PRs so they aren't included in diffs. Once a PR is approved, changes made to `dev` will automatically be applied to `master`, and the JS files will be regenerated for users.
 
 ## Other
 
 ### Q: What if I created a branch from master before the TypeScript update? Will there be lots of conflicts if I update from master after the TypeScript update?
 A: It is unlikely that you will face lots of conflicts. There may be a few in the `DocumentView` file because some of its structure has changed. The most likely conflict is because the `propTypes` object has been moved from inside `DocumentView` class to outside. If you encounter this conflict, make note of what prop you have added, accept the move, and re-add the prop after the move. 
 
-## Usage Example:
+## Usage Example
 You can copy the code snippet below into an `App.tsx` to test the tooling for the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
 
 ```tsx
