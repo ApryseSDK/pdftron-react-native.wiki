@@ -3,7 +3,7 @@
 ## TL;DR
 
 1. [Coding](#coding): JavaScript files have been migrated to TypeScript.
-    - If you see red squiggly lines while coding, these are helpful TypeScript errors and the app can run regardless.
+    - If you see red squiggly lines while coding, these are type errors. Please resolve them, or if necessary ignore them with `// @ts-ignore`.
 2. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. In addition to starting Metro like normal, this step will auto-generate JavaScript files.
 3. [Pull requests](#making-a-pull-request): Pull requests will now be made to `dev` branch. 
 
@@ -15,7 +15,7 @@ Note:
 - TypeScript is a superset of JavaScript. If you know JavaScript, you already essentially know TypeScript and do not have to relearn a whole new set of syntax or behavior, just type syntax.
 - The files use the same names as before. For example, adding a prop to `DocumentView.js` will now be done in `DocumentView.tsx`. 
 - There is one new file (`AnnotOptions.ts`) which is used to store useful, reusable object types. 
-- While coding, you may notice red squiggly lines and warnings/errors while coding. These are purely TypeScript type checking errors and they will not stop the app from running. Think of them like red squiggly lines in a document editor. It is good to correct them if you can for better type coverage. Otherwise, you can leave them or ignore them by commenting `// @ts-ignore`.
+- While coding, you may notice red squiggly lines and warnings/errors while coding. These are purely TypeScript type checking errors, not syntax errors. Think of them like red squiggly lines in a document editor. It is good to correct them if you can for better type coverage. Otherwise, ignore them by commenting `// @ts-ignore`.
 - This migration only applies to JavaScript files; development in native files can be done just like before.
 
 The subsections below outline the updated steps for coding using TypeScript support. You can also find full, detailed examples in the updated [Add an API guides for Android](https://www.pdftron.com/documentation/android/get-started/react-native/add-an-api) and [iOS](https://www.pdftron.com/documentation/ios/get-started/react-native/add-an-api/).
