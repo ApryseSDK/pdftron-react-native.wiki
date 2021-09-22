@@ -1,3 +1,5 @@
+Note: TypeScript migration will appear in Pdftron React Native version 3.0.0. The following wiki is for developers to use when working on versions >3.0.0.
+
 ## Why we need an automated build process
 We have now added TypeScript support to the library and have implemented this feature by transitioning our JavaScript files to TypeScript. Therefore all development on library will now be done in TypeScript. If you are unfamiliar with the language, the [official TypeScript docs](https://www.typescriptlang.org/docs/) will allow you to explore the language and all of its benefits. 
 
