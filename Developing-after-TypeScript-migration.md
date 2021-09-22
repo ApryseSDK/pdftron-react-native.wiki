@@ -91,7 +91,7 @@ Explanation: Using `dev` branch accommodates our new build process, which allows
 A: It is unlikely that you will face lots of conflicts. There may be a few in the `DocumentView` file because some of its structure has changed. The most likely conflict is because the `propTypes` object has been moved from inside `DocumentView` class to outside. If you encounter this conflict, make note of what prop you have added, accept the move, and re-add the prop after the move. 
 
 ## Usage Example:
-You can copy the code snipper below into an App.tsx to test the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
+You can copy the code snippet below into an `App.tsx` to test the tooling for the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
 
 ```tsx
 import React, { Component } from 'react';
