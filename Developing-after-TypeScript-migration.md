@@ -1,5 +1,3 @@
-# Developing after TypeScript migration
-
 *Note*: TypeScript migration will appear in Pdftron React Native version 3.0.0. The following wiki is for developers to use when working on versions >3.0.0.
 
 ## TL;DR
