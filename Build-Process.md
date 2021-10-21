@@ -7,7 +7,9 @@ When developing in TypeScript, our files must be converted back to JavaScript fo
 
 ## How it works
 
-When code is pushed or merged into branch "A", GitHub Actions will run a script to transpile all TypeScript files to JavaScript into a newly created `lib` folder. This folder will then be forcefully pushed into branch "B". 
+When code is pushed or merged into branch "A", GitHub Actions will run a script that:
+1. automatically applies all changes in branch "A" to branch "B", and
+2. transpiles all TypeScript files to JavaScript into a newly created `lib` folder. This folder will then be forcefully pushed into branch "B". 
 
 ## How does this affect development
 
