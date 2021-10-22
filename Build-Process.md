@@ -1,7 +1,7 @@
 ## Disclaimer
 You do NOT need to read this wiki to contribute to this repo. You only need to read this wiki if you want to understand the build process in detail.
 
-To just learn how to make PR and code in TypeScript, see [Developing after TypeScript migration](https://github.com/PDFTron/pdftron-react-native/wiki/Developing-after-TypeScript-migration).
+To just learn how to make PR and code in TypeScript, see [the internal contributing guide](https://github.com/PDFTron/pdftron-react-native/wiki/Contribution-Guide-(Internal)).
 
 ## Why we need an automated build process
 We have now added TypeScript support to the library and have implemented this feature by transitioning our JavaScript files to TypeScript. Therefore all development on library will now be done in TypeScript. If you are unfamiliar with the language, the [official TypeScript docs](https://www.typescriptlang.org/docs/) will allow you to explore the language and all of its benefits. 
