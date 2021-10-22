@@ -1,22 +1,19 @@
 ## TL;DR
 
-1. [Coding](#coding): JavaScript files have been migrated to TypeScript.
-    - If you see red squiggly lines while coding, these are type errors. Please resolve them, or if necessary ignore them with `// @ts-ignore`.
-2. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. In addition to starting Metro like normal, this step will auto-generate JavaScript files.
-3. [Pull requests](#making-a-pull-request): Pull requests will now be made to `dev` branch. 
+1. [Coding](#coding): JavaScript files have been migrated to TypeScript files.
+2. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
+3. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch and make your PR to `dev` branch. 
 
 ## Coding
 
-In order to provide TypeScript support for users, our JavaScript files have been migrated to TypeScript. 
+In order to provide TypeScript support for users, our JavaScript files have been migrated to TypeScript.
 
-Note:
-- TypeScript is a superset of JavaScript. If you know JavaScript, you already essentially know TypeScript and do not have to relearn a whole new set of syntax or behavior, just type syntax.
-- The files use the same names as before. For example, adding a prop to `DocumentView.js` will now be done in `DocumentView.tsx`. 
-- There is one new file (`AnnotOptions.ts`) which is used to store useful, reusable object types. 
-- While coding, you may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Think of them like red squiggly lines in a document editor. It is good to correct them if you can for better type coverage. Otherwise, ignore them by commenting `// @ts-ignore`.
-- This migration only applies to JavaScript files; development in native files can be done just like before.
+Notes:
+- If you know JavaScript, you pretty much already know TypeScript.
+- The files now use `tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
+- You may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Correct them if you can; otherwise, ignore them by commenting `// @ts-ignore`.
 
-The subsections below outline the updated steps for coding using TypeScript support. You can also find full, detailed examples in the updated [Add an API guides for Android](https://www.pdftron.com/documentation/android/get-started/react-native/add-an-api) and [iOS](https://www.pdftron.com/documentation/ios/get-started/react-native/add-an-api/).
+Step-by-step:
 - [Config constants](#adding-config-constants)
 - [AnnotOptions type or interface](#adding-an-annotoptions-type-or-interface)
 - [DocumentView prop](#adding-a-documentview-prop)
@@ -66,27 +63,29 @@ The subsections below outline the updated steps for coding using TypeScript supp
 
 ### Editing PDFViewCtrl
 1. Open the `src/PDFViewCtrl/PDFViewCtrl.tsx` file.
-2. Follow the same steps as for `DocumentView`.
+2. Follow the same steps used for elements in `DocumentView`.
 
 ## Testing
-1. In the outer repo's `example` folder, run `npm start`, `npm run android`, or `npm run ios`. 
-- These commands have the same effects that they did prior to TypeScript migration (for example, `npm start` will start Metro as usual), but they will also run a "pre" script that generates JavaScript files from the TypeScript ones. 
-- Alternatively, you can go to the inner repo and run `tsc` (or `npx tsc` if you have not installed `tsc` globally) to generate the JavaScript files (this will not start Metro nor run the app).
+1. First, generate JavaScript files from the TypeScript ones:
+    - In the outer repo's `example` folder, run `npm start`, `npm run android`, or `npm run ios`. 
+    - OR go to the inner repo and run `tsc` (or `npx tsc` if you have not installed `tsc` globally).
 2. Proceed with testing in `App.js`.
-- If you would like to observe the effects of TypeScript support from the user's perspective, see [Usage Example](#usage-example).
+    - If you would like to observe the effects of TypeScript support from the user's perspective, see [Usage Example](#usage-example).
 
-## Making a Pull Request
+## Making a New Branch and Pull Request
 1. Create a branch from `dev`.
 2. Update the source code.
 3. Commit and push the changes with descriptive messages.
 4. Create a pull request to `dev`. 
 
-Explanation: Using `dev` branch accommodates our new build process, which allows generated JS files to be gitignore'd in PRs so they aren't included in diffs. Once a PR is approved, changes made to `dev` will automatically be applied to `master`, and the JS files will be regenerated for users.
+**Explanation**: Using `dev` branch accommodates our new build process, which allows generated JS files to be gitignore'd in PRs so they aren't included in diffs. Once a PR is approved, changes made to `dev` will automatically be applied to `master`, and the JS files will be regenerated for users.
 
 ## Other
 
 ### Q: What if I created a branch from master before the TypeScript update? Will there be lots of conflicts if I update from master after the TypeScript update?
 A: It is unlikely that you will face lots of conflicts. There may be a few in the `DocumentView` file because some of its structure has changed. The most likely conflict is because the `propTypes` object has been moved from inside `DocumentView` class to outside. If you encounter this conflict, make note of what prop you have added, accept the move, and re-add the prop after the move. 
+
+If the conflicts are more severe, create a new branch from `dev` and copy your changes to it
 
 ## Usage Example
 You can copy the code snippet below into an `App.tsx` to test the tooling for the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
