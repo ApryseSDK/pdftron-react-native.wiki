@@ -6,11 +6,10 @@
 
 ## Coding
 
-In order to provide TypeScript support for users, our JavaScript files have been migrated to TypeScript.
+In order to provide TypeScript support for users, the JavaScript files have been migrated to TypeScript.
 
 Notes:
-- If you know JavaScript, you pretty much already know TypeScript.
-- The files now use `tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
+- The files now use `.ts` or `.tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
 - You may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Correct them if you can; otherwise, ignore them by commenting `// @ts-ignore`.
 
 Step-by-step:
@@ -26,13 +25,11 @@ Step-by-step:
 1. Open the `src/Config/Config.ts` file.
 2. Add your constant(s) to the `Config` object.
 3. If you created a whole new `Config` category (like `Buttons` or `Tools`), scroll down to the `Config` module and add `export type NewCategory = ValueOf<typeof Config.NewCategory>;`
-    - The expression above creates a type alias that represents “any of the Config.NewCategory constants”. Most likely, this is your desired use case; if it isn’t, you may need to research different syntax.
 
 ### Adding an AnnotOptions type or interface
 `AnnotOptions` is used to store reusable object types. These types can be useful in `DocumentView` methods and event listeners.
 1. Open the `src/AnnotOptions/AnnotOptions.ts` file.
 2. Add a new type or interface to represent the object.
-    - Whether you use type or interface depends on your intended use. A key difference is that interfaces are extendable while types are not; otherwise they are similar (see [Differences between type aliases and interfaces](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)). One rule of thumb is to use interfaces unless you need a type alias-specific feature.
 3. Import your new type/interface in other files using `import * as AnnotOptions from "../AnnotOptions/AnnotOptions";`
 4. Use your new type/interface like this: `AnnotOptions.myNewType`.
 
@@ -41,21 +38,18 @@ Step-by-step:
 2. Add your prop to the `propTypes` object.
     - If the prop type is “a Config.* constant”, use the `oneOf<>()` helper method.
     - If the prop type is “an array of Config.* constants”, use the `arrayOf<>()` helper method.
-    - Otherwise, you can use the standard `PropTypes` types. 
-    - Documentation for our helper methods is provided in `DocumentView.tsx` itself.
+    - Otherwise, use the standard `PropTypes` types. 
 
 ### Adding a DocumentView event listener
 1. Open the `src/DocumentView/DocumentView.tsx` file.
 2. Add your event listener to the `propTypes` object and use the `func<>()` helper method. 
     - To represent objects that may show up more than once, like annotations or rects, use `AnnotOptions`.
-    - Documentation for our helper methods are provided in `DocumentView.tsx` itself.
 3. Add an `if/else` case for your event listener to `DocumentView.onChange` method.
 
 ### Adding a DocumentView method
 1. Open the `src/DocumentView/DocumentView.tsx` file.
 2. Add your method to the `DocumentView` class.
     - The return type should always look like `Promise<void | T>` where `T` is the expected return type upon success. If your method returns void, use `Promise<void>`.
-    - To represent objects that may show up more than once, like annotations or rects, use `AnnotOptions`.
 
 ### Adding an RNPdftron method
 1. Open the `index.ts` file.
@@ -73,19 +67,19 @@ Step-by-step:
     - If you would like to observe the effects of TypeScript support from the user's perspective, see [Usage Example](#usage-example).
 
 ## Making a New Branch and Pull Request
-1. Create a branch from `dev`.
-2. Update the source code.
+1. Create a branch from `dev` branch.
+2. Update the source code (in `*.ts` files).
 3. Commit and push the changes with descriptive messages.
-4. Create a pull request to `dev`. 
+4. Create a pull request to `dev` branch.
 
-**Explanation**: Using `dev` branch accommodates our new build process, which allows generated JS files to be gitignore'd in PRs so they aren't included in diffs. Once a PR is approved, changes made to `dev` will automatically be applied to `master`, and the JS files will be regenerated for users.
+\* Changes made to `dev` will automatically be applied to `master`. Then, JS files will be automatically generated in `master`.
 
 ## Other
 
 ### Q: What if I created a branch from master before the TypeScript update? Will there be lots of conflicts if I update from master after the TypeScript update?
 A: It is unlikely that you will face lots of conflicts. There may be a few in the `DocumentView` file because some of its structure has changed. The most likely conflict is because the `propTypes` object has been moved from inside `DocumentView` class to outside. If you encounter this conflict, make note of what prop you have added, accept the move, and re-add the prop after the move. 
 
-If the conflicts are more severe, create a new branch from `dev` and copy your changes to it
+If the conflicts are more severe, create a new branch from `dev` and copy your changes to it.
 
 ## Usage Example
 You can copy the code snippet below into an `App.tsx` to test the tooling for the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
