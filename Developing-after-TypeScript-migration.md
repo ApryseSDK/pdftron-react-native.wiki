@@ -1,16 +1,16 @@
 ## TL;DR
 
-1. [Coding](#coding): JavaScript files have been migrated to TypeScript files.
+1. [Coding](#coding): Use the TypeScript (not JavaScript) files.
 2. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
-3. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch and make your PR to `dev` branch. 
+3. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch, and make your PR to `dev` branch. 
 
 ## Coding
 
 In order to provide TypeScript support for users, the JavaScript files have been migrated to TypeScript.
 
-Notes:
-- The files now use `.ts` or `.tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
-- You may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Correct them if you can; otherwise, ignore them by commenting `// @ts-ignore`.
+The files now use `.ts` or `.tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
+
+You may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Correct them if you can; otherwise, ignore them by commenting `// @ts-ignore`.
 
 Step-by-step:
 - [Config constants](#adding-config-constants)
