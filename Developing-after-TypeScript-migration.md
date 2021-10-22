@@ -1,8 +1,18 @@
 ## TL;DR
 
-1. [Coding](#coding): Use the TypeScript (not JavaScript) files.
-2. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
-3. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch, and make your PR to `dev` branch. 
+1. [Setup](#setup): The standard setup is to use an outer repo for testing and an inner repo for development.
+2. [Coding](#coding): Use the TypeScript (not JavaScript) files.
+3. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
+4. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch, and make your PR to `dev` branch. 
+
+## Setup
+
+1. Clone the repo. This is your "outer repo" and is used for testing the app.
+2. In `example` folder, run `npm install`. 
+3. In `example/node_modules/`, delete `react-native-pdftron`. 
+4. In `example/node_modules/`, clone the repo a second time and rename it to `react-native-pdftron`.  This is the "inner repo", used for development.
+5. In `example/node_modules/react-native-pdftron`, run `npm install`.
+6. Run `npm install -g typescript` to install the TypeScript compiler globally.
 
 ## Coding
 
@@ -30,8 +40,6 @@ Step-by-step:
 `AnnotOptions` is used to store reusable object types. These types can be useful in `DocumentView` methods and event listeners.
 1. Open the `src/AnnotOptions/AnnotOptions.ts` file.
 2. Add a new type or interface to represent the object.
-3. Import your new type/interface in other files using `import * as AnnotOptions from "../AnnotOptions/AnnotOptions";`
-4. Use your new type/interface like this: `AnnotOptions.myNewType`.
 
 ### Adding a DocumentView prop (excluding event listeners)
 1. Open the `src/DocumentView/DocumentView.tsx` file.
