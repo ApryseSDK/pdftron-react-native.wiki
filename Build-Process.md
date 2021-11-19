@@ -1,24 +1,26 @@
 ## Disclaimer
 You do NOT need to read this wiki to contribute to this repo. You only need to read this wiki if you want to understand the build process in detail.
 
-To just learn how to make PR and code in TypeScript, see [the internal contributing guide](https://github.com/PDFTron/pdftron-react-native/wiki/Contribution-Guide-(Internal)).
+To learn how to make PRs and code in TypeScript, see [the internal contributing guide](https://github.com/PDFTron/pdftron-react-native/wiki/Contribution-Guide-(Internal)).
 
 ## Why we need an automated build process
-We have now added TypeScript support to the library and have implemented this feature by transitioning our JavaScript files to TypeScript. Therefore all development on library will now be done in TypeScript. If you are unfamiliar with the language, the [official TypeScript docs](https://www.typescriptlang.org/docs/) will allow you to explore the language and all of its benefits. 
+We have now added TypeScript support to the library by transitioning the JavaScript source files to TypeScript. Therefore all development on library is now done in TypeScript. If you are unfamiliar with the language, the [official TypeScript docs](https://www.typescriptlang.org/docs/) will allow you to explore the language and all of its benefits. 
 
-When developing in TypeScript, our files must be converted back to JavaScript for our library to still work. To ensure that this conversion is done after every update, we have created an automated build process.
+When developing in TypeScript, the files must be converted back to JavaScript for the library to still work. To ensure that this conversion is done after every update, we have created an automated build process.
 
 ## How it works
 
-When code is pushed or merged into branch "A", GitHub Actions will run a script that:
-1. automatically applies all changes in branch "A" to branch "B", and
-2. transpiles all TypeScript files to JavaScript into a newly created `lib` folder. This folder will then be forcefully pushed into branch "B". 
+When you open/push to/reopen any PR to `master`, GitHub Actions will automatically run a script that updates all the JavaScript files in the `lib` folder. GitHub Actions will forcefully push these changes as a new commit to your PR. The commit will not impact the TypeScript source code.
 
 ## How does this affect development
 
-In order for this update to have no effect on customers, `master` must remain as the branch from which customers pull their code. This means that development for the library must be moved to a new `dev` branch. 
+For developers of the base repo, this process will have no effect on development (aside from additional commits on the PR).
 
-In other words, `dev` will be "A" and `master` will be "B".
+However, for developers who want to make a PR from their fork into the base repo, the script will fail due to safety reasons:
+1. when the event is triggered, [GitHub runs the workflow within the context of the base repo](https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows#pull-request-events-for-forked-repositories) instead of the forked one. 
+2. if the base repo is public, workflows from forks cannot get write access (more info on workflow permissions [here](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token)).
+
+To circumvent this, developers who want to merge updates in from forked repos must either update the JS files on their branch and forcibly commit them (by default the generated JavaScript are gitignored), or transfer their work to a branch within the base repo.
 
 ## Editing the Process
 
@@ -38,15 +40,15 @@ Property: `name`
 A workflow's name give insight into its purpose and allows developers to differentiate between it and other workflows.
 
 ### Event that triggers the workflow
-Property: `on.push.branches`
+Property: `on.pull_request.branches`
 
-Here you will specify which branch must be pushed to so that the workflow will be initiated. At the time of the official release of TypeScript support for this library, this property is set to `dev`.
+Specifies which branch a PR must be made to so that the workflow will be initiated. This branch is currently `master`.
 
 ### Building the JavaScript files
 Property: `jobs.build.steps.run`
 Step name: "Build JavaScript files"
 
-This property is comprised of two commands: `npm i` and `npm run start`. The first command installs the node dependencies needed to build the files and should not be altered. The second command looks for the command specified under the following section of [`package.json`](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json):
+This property runs the command `npm run start` which performs the commands specified under the following section of the [`package.json`](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json):
 
 ```json
 {
@@ -56,35 +58,38 @@ This property is comprised of two commands: `npm i` and `npm run start`. The fir
 }
 ```
 
-If you need to edit the second command, it should be done from [here](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json).
+In this case, `npm run start` will generate the JavaScript files. 
+* If you need to edit the `start` command, it should be done from the [`package.json`](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json). 
+* If you want to rename the `start` command, both the [`package.json`](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json) and [GitHub Action](https://github.com/PDFTron/pdftron-react-native/blob/master/.github/workflows/jsBuilder.yml) need to be updated.
 
 ### Folder containing the JavaScript files
 Property: `jobs.build.steps.run`
 Step name: "Force add JS files to override .gitignore"
 
-The repository is designed so that all built JavaScript files are stored in a `./lib` folder. This folder is ignored by Git, so that you can freely run your code locally.
+The repository is designed so that all built JavaScript files are stored in a `./lib` folder. This folder is ignored by Git, so that while coding and testing, you can freely run your code locally.
 
-The fourth step of the process forcefully adds the `./lib` folder into the build branch. To change this location:
+To generate JS files in the PR, this step forcefully adds the `./lib` folder to the branch being merged in. To change this location:
 * set the new path in the "outDir" field of the `tsconfig.json` 
+* in the [`package.json`](https://github.com/PDFTron/pdftron-react-native/blob/master/package.json) replace `lib` in the line `"main": "./lib/index.js"` with the new path
 * place this path under the "Build" section of [`.gitignore`](https://github.com/PDFTron/pdftron-react-native/blob/master/.gitignore)
 * in the YAML file, replace `./lib` in `git add --force ./lib` with the new path
+* remove the `lib` folder from the `master` branch
 
 ### Commit Message
 Property: `jobs.build.steps.run`
 Step name: "Commit files"
 
-This is the fifth step of the process and can be modified by replacing the string in: `git commit -m "Updating JS files" -a` with whatever message you desire. If you are wondering, the two other commands configure a bot who will make the commit on our behalf.
+This step configures a bot who will make the commit. The commit message can be modified by replacing the string in: `git commit -m "Updating JS files" -a`. 
 
 ### Choosing a Build Branch
 Property: `jobs.build.steps.with.branch`
 Step name: "Push changes"
 
-The final part of the build process is to forcefully push the JavaScript files to a remote branch. This branch is set by editing the last line of the following code snippet:
+The final part of the build process is to push the JavaScript files to the remote branch which contains the changes in the PR. 
 ```yaml
         with:
-          force: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: master
+          branch: ${{ github.event.pull_request.head.ref }}
 ```
 
 ### Extra Help
