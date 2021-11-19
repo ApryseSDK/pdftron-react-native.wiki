@@ -3,7 +3,7 @@
 1. [Setup](#setup): The standard setup is to use an outer repo for testing and an inner repo for development.
 2. [Coding](#coding): Use the TypeScript (not JavaScript) files.
 3. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
-4. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Make your new branch from `dev` branch, and make your PR to `dev` branch. 
+4. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Create PRs to `master` branch. Every time you update your PR, GitHub Actions will update JS files and commit its changes to the PR. Every PR must have 1 approval before merge (unless you are an administrator). 
 
 ## Setup
 
@@ -75,19 +75,23 @@ Step-by-step:
     - If you would like to observe the effects of TypeScript support from the user's perspective, see [Usage Example](#usage-example).
 
 ## Making a New Branch and Pull Request
-1. Create a branch from `dev` branch.
+1. Create a branch from `master` branch.
 2. Update the source code (in `*.ts` files).
 3. Commit and push the changes with descriptive messages.
-4. Create a pull request to `dev` branch.
+4. Create a pull request to `master` branch. 
 
-\* Changes made to `dev` will automatically be applied to `master`. Then, JS files will be automatically generated in `master`.
+Note:
+- Every time you open/push to/reopen a PR, GitHub Actions will **automatically update JS files and push the update to your PR.** These changes will not affect the source code (TS files).
+- Every PR needs 1 approving review to be merged into `master` (unless you are an administrator of the repo).
+- In the rare case that you want to create a PR from your fork to this original repo, the script will not succeed for safety reasons. Instead, the JS files will have to be updated manually. Alternatively, you could transfer your changes to a branch on the original repo and create the PR from here.
+
 
 ## Other
 
 ### Q: What if I created a branch from master before the TypeScript update? Will there be lots of conflicts if I update from master after the TypeScript update?
 A: It is unlikely that you will face lots of conflicts. There may be a few in the `DocumentView` file because some of its structure has changed. The most likely conflict is because the `propTypes` object has been moved from inside `DocumentView` class to outside. If you encounter this conflict, make note of what prop you have added, accept the move, and re-add the prop after the move. 
 
-If the conflicts are more severe, create a new branch from `dev` and copy your changes to it.
+If the conflicts are more severe, create a new branch from `master` and copy your changes to it.
 
 ## Usage Example
 You can copy the code snippet below into an `App.tsx` to test the tooling for the new library. Note that this file cannot be used to build an app unless a TypeScript project is created:
