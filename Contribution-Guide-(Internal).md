@@ -8,7 +8,7 @@
 ## Setup
 
 1. Clone the repo. This is your "outer repo" and is used for testing the app.
-2. In `example` folder, run `npm install`. 
+2. In `example` folder, run `npm install`. For now, if you get an error like "unable to resolve dependency tree", [switch](https://stackoverflow.com/questions/46415343/downgrade-npm-to-an-older-version) to `npm` version 6.14.15.
 3. In `example/node_modules/`, delete `react-native-pdftron`. 
 4. In `example/node_modules/`, clone the repo a second time and rename it to `react-native-pdftron`.  This is the "inner repo", used for development.
 5. In `example/node_modules/react-native-pdftron`, run `npm install`.
