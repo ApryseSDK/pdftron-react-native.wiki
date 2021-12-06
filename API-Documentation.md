@@ -1,4 +1,4 @@
-Version 3.0.1 of the PDFTron React Native library introduces a new system for API documentation. This guides explains how to:
+As a part of the major overhauls in version 3, the PDFTron React Native library introduces a new system for API documentation. This guides explains how to:
 1. [Create and edit documentation](#create-and-edit-documentation)
 3. [Locally build the documentation website](#locally-build-the-website)
 3. [Customize the website template](#customizing-the-website-template)
@@ -30,7 +30,7 @@ Some of the standard tags used include:
 [__`{@link <pathOrURL> <linkText>}`__](https://jsdoc.app/tags-inline-link.html) | Creates links within comments. These links can either be to other sections of the same file or to URLs. If you want to create a link to an event use `<Class>.event:<eventName>` as the path.
 [__`@example <example>`__](https://jsdoc.app/tags-example.html) | Defines code examples within the comments.
 [__`@member`__](https://jsdoc.app/tags-member.html) | Used for child symbols that have a parent symbol. If a more specific tag is applicable, such as `@class` or `@method`, use that tag instead.
-[__`@memberof <parentName>`__](https://jsdoc.app/tags-memberof.html) | As of version 3.0.0, `DocumentView` and `PDFViewCtrl` props are no longer declared directly within the component class. This tag tells JSDoc that the props are in fact a part of the component.
+[__`@memberof <parentName>`__](https://jsdoc.app/tags-memberof.html) | As of version 3.0.0, `DocumentView` props are no longer declared directly within the component class. This tag tells JSDoc that the props are in fact a part of the component.
 [__`@default <value>`__](https://jsdoc.app/tags-default.html) | States the default value of a prop.
 [__`@type {<type>}`__](https://jsdoc.app/tags-type.html) | States a prop's type.
 [__`@ignore`__](https://jsdoc.app/tags-ignore.html) | Tells JSDoc not to include the symbol and its comments in the HTML website.
@@ -140,7 +140,7 @@ New Documentation:
 
 ### ESLint 
 
-As of version 3.0.1, PDFTron React Native now uses [ESLint](http://eslint.org) to set the maximum line length to be 100 characters. In addition, ESLint can detect and automatically fix syntax errors, problematic code patterns and other styling issues.
+PDFTron React Native now uses [ESLint](http://eslint.org) to set the maximum line length to be 100 characters. In addition, ESLint can detect and automatically fix syntax errors, problematic code patterns and other styling issues.
 
 #### Configuring ESLint
 
@@ -166,9 +166,7 @@ Once you have finished adding JSDoc comments, you can locally build the website:
 2. Run `npm start`. This will generate JS files and the documentation website.
 3. Navigate to the inner repo and open `docs/index.html` to view the homepage in your browser.
 
-Alternatively, you can run the following commands in the inner repo:
-- __`npm run build-js-and-docs`__ Builds the website with the default theme, which allows users to search for APIs using [Algolia](https://www.algolia.com).
-- __`npm run build-js-and-docs-vanilla-theme`__ Builds the website with an alternative theme, which offers very basic search functionality.
+Alternatively, you can run the `npm start` in the inner repo.
 
 ## Customizing the website template
 
@@ -219,15 +217,20 @@ The current list of custom tags are:
 
 To upload documentation to the website, run a script that will apply changes to the [PDFTron API docs repo](https://github.com/XodoDocs/pdftron-api-docs). Note: updates to API documentation will no longer be pushed to the [PDFTron website repo](https://github.com/XodoDocs/pdftron-dev-site). 
 
-### Running the script
+### Prerequisites
 
-1. Go to the root of the PDFTron React Native repo and enter `BRANCH=<branch_name> npm run upload-docs` into your terminal. 
-    * The variable `BRANCH` allows you to specify the branch that the commit should be pushed to. 
-    * If no value is passed, the default branch name will be `"react-native-<version_number>"`. 
-    * If the branch given does not exist in the repo, the script will create one. 
-2. You will then be prompted to tell whether you want to clone the repo from either a HTTPS or SSH URL. The former will require you to input your GitHub username and [personal access token](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token).
-3. From there, the script will:
-    * Clone the repo.
-    * Generate the website template and copy the files in `docs` over to `pdftron-api-docs/src/api/react-native`.
-    * Create a commit and push to the remote repo. Once the branch is ready to be released, a PR to [`master`](https://github.com/XodoDocs/pdftron-api-docs) should be created.
-    * Delete the local repo.
+You will need to have either a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) or [SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
+
+### Instructions
+
+1. **Upload API Docs**
+
+    Pull the changes to your local [`master`](https://github.com/PDFTron/pdftron-react-native) branch and within the inner repo run:
+    ```
+    npm run upload-docs
+    ```
+    The script will give further instructions.
+
+2. **Publish API Docs**
+
+    In the [api docs repo](https://github.com/XodoDocs/pdftron-api-docs) create a PR for the release branch (e.g `react-native-<latest-version>` branch ).
