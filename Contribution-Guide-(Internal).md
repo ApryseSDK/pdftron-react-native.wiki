@@ -1,6 +1,6 @@
 ## TL;DR
 
-1. [Setup](#setup): The standard setup is to use an outer repo for testing and an inner repo for development.
+1. [Setup](#setup): Use an outer repo for testing and an inner repo for development.
 2. [Coding](#coding): Use the TypeScript (not JavaScript) files.
 3. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
 4. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Create PRs to `master` branch. Every time you update your PR, GitHub Actions will update JS files and commit its changes to the PR. Every PR must have 1 approval before merge (unless you are an administrator). 
@@ -16,9 +16,7 @@
 
 ## Coding
 
-In order to provide TypeScript support for users, the JavaScript files have been migrated to TypeScript.
-
-The files now use `.ts` or `.tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
+In order to provide TypeScript support for users, the JavaScript files have been migrated to TypeScript. The files now use `.ts` or `.tsx` file extension. For example, `DocumentView.js` became `DocumentView.tsx`. 
 
 You may notice red squiggly lines and warnings/errors while coding. These are TypeScript type checking errors, not syntax errors. Correct them if you can; otherwise, ignore them by commenting `// @ts-ignore`.
 
