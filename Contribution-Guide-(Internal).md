@@ -4,6 +4,7 @@
 2. [Coding](#coding): Use the TypeScript (not JavaScript) files.
 3. [Testing](#testing): Run `npm start` in the outer repo's `example` folder and proceed with testing. 
 4. [Making a New Branch and Pull Request](#making-a-new-branch-and-pull-request): Create PRs to `master` branch. Every time you update your PR, GitHub Actions will update JS files and commit its changes to the PR. Every PR must have 1 approval before merge (unless you are an administrator). 
+5. [Upgrading](#upgrading): upgrade example app by following the react-native documentation for upgrades.
 
 ## Setup
 
@@ -332,3 +333,7 @@ const styles = StyleSheet.create({
   }
 });
 ```
+
+## Upgrading
+
+Please follow this [guide](https://reactnative.dev/docs/upgrading) to upgrade example app to the latest version of React Native
