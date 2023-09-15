@@ -14,7 +14,7 @@
 4. In `example/node_modules/`, clone the repo a second time and rename it to `react-native-pdftron`.  This is the "inner repo", used for development.
 5. In `example/node_modules/react-native-pdftron`, run `npm install`.
 6. Run `npm install -g typescript` to install the TypeScript compiler globally.
-**7. If the testing environment fails - instead of running `npm install`, run `yarn install` on all those above steps**
+7. If the testing environment fails - instead of running `npm install`, run `yarn install` on all those above steps
 
 ## Coding
 
